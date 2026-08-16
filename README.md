@@ -1,4 +1,4 @@
-﻿# 🐟 大肥鱼整合包 — DeepSeek Harness Community Pack
+# 🐟 大肥鱼整合包 — DeepSeek Harness Community Pack
 
 开箱即用的 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 插件整合包，一键安装即可获得精选插件、自定义皮肤和优化配置。
 
@@ -46,9 +46,9 @@
 ├── settings.yaml                 ← 全局设置（需要填写 API Key）
 ├── cordis.patch.yml              ← 插件配置（压缩组等）
 ├── assets/                       ← 皮肤资源
-├── 写作/                         ← 场景文件夹
-├── 办公/
-├── 扔演/
+├── writing/                       ← 场景文件夹
+├── office/
+├── roleplay/
 └── profiles/web/                 ← Web Profile
     ├── package.json              ← 插件清单
     ├── .npmrc                    ← npm 源配置
@@ -65,8 +65,9 @@
 # 2. 安装 DSH
 npm install -g @deepseek-ai/dsh
 
-# 3. 初始化 DSH 目录
-dsh --dump-config > nul
+# 3. 初始化 DSH（首次运行自动创建配置）
+# 下面这一步只是确保目录存在，实际安装器会自动完成
+# dsh --profile web --dump-config > nul 2>&1
 
 # 4. 安装插件（在 ~/.dsh/profiles/web 目录下）
 cd ~/.dsh/profiles/web

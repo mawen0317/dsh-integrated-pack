@@ -1,0 +1,7 @@
+# Your patch layer for this dsh profile, applied after every bundle layer:
+# a top-level YAML array of loader patch entries (id-targeted config
+# overrides, disables, and insert lists; `!!js` expressions allowed).
+# 深海女仆工坊皮肤（maid-atelier，来自 dsh-deep-whale 仓库）
+- insert:
+    - id: ui-skin-maid-atelier
+      name: '@dsh-external/dsh-client-ui-skin-maid-atelier'

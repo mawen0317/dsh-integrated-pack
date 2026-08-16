@@ -1,12 +1,13 @@
 @echo off
+setlocal EnableDelayedExpansion
 chcp 65001 >nul 2>&1
-title 🐟 大肥鱼整合包 - DeepSeek Harness Community Pack
+title DSH Integrated Pack Installer
 color 0B
 
 echo.
 echo  ============================================
-echo   🐟 大肥鱼整合包 - DeepSeek Harness
-echo   Community Integrated Pack Installer
+echo   DSH Integrated Pack Installer
+echo   DeepSeek Harness Community Pack
 echo  ============================================
 echo.
 echo  This installer will set up DeepSeek Harness
@@ -22,8 +23,8 @@ echo.
 
 :: Check admin privileges for Node.js installation
 net session >nul 2>&1
-if %errorLevel% neq 0 (
-    echo  [INFO] Requesting admin privileges for installation...
+if !errorLevel! neq 0 (
+    echo  [INFO] Requesting admin privileges...
     echo.
     powershell -Command "Start-Process '%~f0' -Verb RunAs"
     exit /b
@@ -37,12 +38,11 @@ echo  [STEP] Launching installer...
 echo.
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0scripts\install.ps1"
 
-if %errorLevel% neq 0 (
+if !errorLevel! neq 0 (
     echo.
     echo  ============================================
     echo   [ERROR] Installation failed!
-    echo   Check the log for details:
-    echo   %USERPROFILE%\.dsh\install.log
+    echo   Check log: %USERPROFILE%\.dsh\install.log
     echo  ============================================
     echo.
 ) else (
