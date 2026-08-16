@@ -1,0 +1,44 @@
+﻿# ============================================
+# 🐟 大肥鱼整合包 - 全局设置
+# ============================================
+# 请在此处填写你的 API Key，然后保存
+# 获取 API Key:
+#   - DeepSeek: https://platform.deepseek.com/api_keys
+#   - Xiaomi MiMo: https://api.xiaomi.com (申请内测)
+#   - 阿里云百炼: https://dashscope.console.aliyun.com/apiKey
+
+ui-theme:
+  preference: dark
+
+agent-presets:
+  default: anchored-standard
+
+# ===== 模型配置（请填写 API Key）=====
+agent-default-model:
+  provider: deepseek
+  model: deepseek-chat
+
+llm-pi-ai:
+  providers:
+    # --- DeepSeek（推荐，注册即送额度）---
+    deepseek:
+      apiKeyEnv: DEEPSEEK_API_KEY        # ← 请在系统环境变量中设置，或直接填入 apiKey
+      # apiKey: sk-xxxxxxxxxxxxxxxx       # ← 或者直接在这里填写（不推荐提交到 GitHub）
+      models:
+        - id: deepseek-chat              # DeepSeek-V3
+        - id: deepseek-reasoner          # DeepSeek-R1
+
+    # --- Xiaomi MiMo ---
+    xiaomi:
+      apiKeyEnv: XIAOMI_API_KEY
+      models:
+        - id: mimo-v2.5
+        - id: mimo-v2.5-pro
+
+    # --- 阿里云百炼（可选）---
+    # qwen:
+    #   apiKeyEnv: BAILIAN_API_KEY
+    #   baseURL: https://dashscope.aliyuncs.com/compatible-mode/v1
+    #   models:
+    #     - id: qwen3.7-plus
+    #     - id: qwen3.7-max

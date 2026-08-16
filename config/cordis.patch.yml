@@ -1,0 +1,29 @@
+﻿# ============================================
+# 🐟 大肥鱼整合包 - 用户级插件配置
+# ============================================
+# 此文件为所有 profile 生效的插件层
+
+# ===== 上下文压缩组：长对话自动折叠历史，控制 token 消耗 =====
+- insert:
+    - id: compaction
+      name: cordis:group
+      group: true
+      isolate:
+        compaction: true
+        toolResultPruner: true
+      config:
+        - id: compaction-basic
+          name: '@deepseek-ai/dsh-compaction-basic'
+          config:
+            thresholdRatio: 0.35    # 上下文达到模型 35% 时触发压缩
+            retainRatio: 0.08       # 压缩后保留 8% 的历史
+            maxTokens: 4096         # 压缩后最大 token 数
+            auto: true              # 自动压缩
+        - id: command-compact
+          name: '@deepseek-ai/dsh-command-compact'   # 手动 /compact 命令
+        - id: tool-result-pruner
+          name: '@deepseek-ai/dsh-compaction-tool-result-pruner'
+          config:
+            thresholdChars: 4096    # 工具结果超过 4096 字符时裁剪
+            headChars: 2048         # 保留前 2048 字符
+            tailChars: 512          # 保留后 512 字符
